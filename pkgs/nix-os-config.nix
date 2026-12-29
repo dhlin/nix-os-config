@@ -31,10 +31,10 @@ writeShellScriptBin "nix-os-config" (''
     # always on; any further arguments go to the rebuild command as given.
     set -- --impure --flake ".#$name" "$@"
   ''
-  + lib.optionalString stdenv.isDarwin ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     sudo ${darwin-rebuild}/bin/darwin-rebuild switch "$@"
   ''
-  + lib.optionalString stdenv.isLinux ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
     if [ -e /etc/NIXOS ]; then
       sudo ${nixos-rebuild}/bin/nixos-rebuild switch "$@"
     else

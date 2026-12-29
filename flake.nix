@@ -2,15 +2,15 @@
   description = "Nix Flake for OS Configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -32,5 +32,7 @@
     inputs.nixos-unified.lib.mkFlake {
       inherit inputs;
       root = ./.;
+      # Nixpkgs 26.11 drops x86_64-darwin, which the nixos-unified default still lists.
+      systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin"];
     };
 }

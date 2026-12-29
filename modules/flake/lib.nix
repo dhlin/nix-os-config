@@ -37,7 +37,7 @@ in {
       # so a downstream flake can still override e.g. nixpkgs.
       inputs ? {},
       root,
-      systems ? ["x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin"],
+      systems ? ["x86_64-linux" "aarch64-linux" "aarch64-darwin"],
       specialArgs ? {},
     }:
     # flake-parts directly rather than nixos-unified.lib.mkFlake: that one

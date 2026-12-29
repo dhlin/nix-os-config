@@ -6,7 +6,7 @@
 }: let
   envUser = import ../../lib/env-user.nix;
   inherit (config.nix-os-config) primaryUser;
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 in {
   options.nix-os-config.primaryUser = lib.mkOption {
     type = lib.types.str;
