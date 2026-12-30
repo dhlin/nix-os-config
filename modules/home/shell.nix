@@ -1,4 +1,21 @@
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  # Standalone Home Manager cannot set the login shell. NixOS and nix-darwin
+  # set it in the system configuration. Warn when the login shell is not zsh,
+  # because the shell aliases and the zsh configuration apply only in zsh.
+  home.activation.checkLoginShell = lib.mkIf (!config.submoduleSupport.enable) (
+    lib.hm.dag.entryAfter ["writeBoundary"] ''
+      if [[ "''${SHELL##*/}" != zsh ]]; then
+        warnEcho "Login shell is ''${SHELL:-unknown}, not zsh. Shell aliases and zsh configuration do not apply."
+        warnEcho "To use zsh, add it to /etc/shells, then run: chsh -s \"\$(command -v zsh)\""
+      fi
+    ''
+  );
+
   programs = {
     direnv.enable = true;
 

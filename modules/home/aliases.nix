@@ -1,7 +1,7 @@
 {
   home.shellAliases = {
     # ops
-    ll = "ls -laG";
+    ll = "ls -la --color=auto";
     ".." = "cd ..";
     "..." = "cd ../..";
     pgrep = "ps aux | grep";
