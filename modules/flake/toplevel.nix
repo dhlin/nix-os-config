@@ -37,10 +37,7 @@
     formatter = pkgs.alejandra;
 
     packages = {
-      nix-os-config = pkgs.callPackage ../../pkgs/nix-os-config.nix {
-        inherit (inputs.nix-darwin.packages.${system}) darwin-rebuild;
-        inherit (inputs.home-manager.packages.${system}) home-manager;
-      };
+      nix-os-config = pkgs.callPackage ../../pkgs/nix-os-config.nix {};
       # use mkDefault, otherwise this repo's own autowired definition would conflict
       # with these ones.
       install = lib.mkDefault inputs.nix-os-config.packages.${system}.install;
